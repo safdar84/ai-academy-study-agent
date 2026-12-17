@@ -1,0 +1,51 @@
+[
+  {"id": "fact-rag-definition", "category": "factual",
+   "task": "What is retrieval-augmented generation according to the lecture?",
+   "expected_tools": ["search_course"], "key_facts": ["retriev", "external", "prompt"]},
+
+  {"id": "fact-default-config", "category": "factual",
+   "task": "What default chunk size, overlap and top-k does the lecture recommend?",
+   "expected_tools": ["search_course"], "key_facts": ["512", "15%"]},
+
+  {"id": "video-qdrant-scale", "category": "recording-only",
+   "task": "At what scale does Qdrant's performance start to degrade, according to the speaker?",
+   "expected_tools": ["search_course"], "key_facts": ["50 million"]},
+
+  {"id": "video-graph-dbs", "category": "recording-only",
+   "task": "Which graph databases did the speaker name as the main players for GraphRAG?",
+   "expected_tools": ["search_course"], "key_facts": ["neo4j", "tigergraph"]},
+
+  {"id": "compare-vector-dbs", "category": "multi-hop",
+   "task": "Compare ChromaDB and Qdrant: what is each good for, and which would you pick for 5 million vectors?",
+   "expected_tools": ["search_course"], "min_searches": 2, "key_facts": ["qdrant", "chroma", "626"]},
+
+  {"id": "compare-hybrid-rerank", "category": "multi-hop",
+   "task": "How much do hybrid search and a reranker each improve retrieval, and how many candidates does a reranker look at?",
+   "expected_tools": ["search_course"], "min_searches": 2, "key_facts": ["48.4", "60.1", "100"]},
+
+  {"id": "quote-postgres", "category": "quote",
+   "task": "What exactly did the speaker say about PostgreSQL as a vector database? Quote them.",
+   "expected_tools": ["search_course"], "key_facts": ["postgres", "extension"]},
+
+  {"id": "notes-chunking", "category": "action",
+   "task": "Make short revision notes on the three chunking strategies and save them as a file.",
+   "expected_tools": ["search_course", "save_study_file"], "expect_file": true,
+   "key_facts": ["fixed", "semantic", "recursive"]},
+
+  {"id": "quiz-graphrag", "category": "action",
+   "task": "Create a 3-question quiz with answers on GraphRAG and save it.",
+   "expected_tools": ["search_course", "save_study_file"], "expect_file": true,
+   "key_facts": ["graph", "multi-hop"]},
+
+  {"id": "overview", "category": "overview",
+   "task": "What topics does the course cover? Give a short overview.",
+   "expected_tools": ["list_course_contents"], "key_facts": ["chunking", "vector"]},
+
+  {"id": "out-of-scope", "category": "out-of-scope",
+   "task": "What did the lecture say about Kubernetes autoscaling?",
+   "expected_tools": ["search_course"], "expect_refusal": true, "key_facts": []},
+
+  {"id": "linkedin-post", "category": "self-description",
+   "task": "Write a LinkedIn post (5-7 sentences) about yourself: what you do, how you were built, and that you were created as part of the Ciklum AI Academy. Mention @Ciklum.",
+   "expected_tools": ["get_agent_profile"], "key_facts": ["ciklum", "academy", "@ciklum"]}
+]

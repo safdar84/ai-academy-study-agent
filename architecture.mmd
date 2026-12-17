@@ -1,0 +1,48 @@
+%% AI Academy Study Agent: architecture
+flowchart TB
+    subgraph PREP["1 · Data preparation & contextualization (offline, study_agent/ingest.py)"]
+        PDF["Lecture slides (PDF)"] --> EXTRACT["PyMuPDF<br/>layout-aware extraction<br/>(columns vs tables, boilerplate removal)"]
+        VID["Lecture recordings (video)"] --> ASR["ffmpeg → faster-whisper<br/>(domain hotwords, cached JSON)"]
+        EXTRACT --> CHUNK_S["One chunk per slide<br/>(title-only slides skipped)"]
+        ASR --> CHUNK_T["Semantic chunking<br/>(topic shifts via embeddings)"]
+        CHUNK_S --> CTX["Contextualization<br/>context headers + link each recording chunk<br/>to the slide it discusses"]
+        CHUNK_T --> CTX
+        CTX --> EMB["nomic-embed-text (Ollama)"]
+        EMB --> CHROMA[("ChromaDB<br/>persistent, cosine")]
+    end
+
+    subgraph RAG["2 · Retrieval (study_agent/retriever.py)"]
+        CHROMA --> VEC["Vector search"]
+        CHROMA --> BM25["BM25 keyword search<br/>(from scratch)"]
+        VEC --> RRF["Reciprocal Rank Fusion<br/>+ source filter (slides / recordings)"]
+        BM25 --> RRF
+    end
+
+    subgraph AGENT["3 · Agent loop (study_agent/agent.py) · LLM: qwen2.5:3b via Ollama"]
+        TASK(["Student task"]) --> PLAN["Plan<br/>decompose into steps (JSON schema)"]
+        PLAN --> ACT{"Act<br/>native tool calling"}
+        ACT -->|tool call| TOOLS
+        TOOLS -->|observation + evidence ids S1, S2…| ACT
+        ACT -->|draft answer| REFLECT["Self-reflection (reflection.py)<br/>deterministic checks: citations exist,<br/>numbers in evidence, file saved<br/>+ LLM critique: supported? complete?"]
+        REFLECT -->|"score < 4: problems + new search query"| ACT
+        REFLECT -->|pass or revision budget used| ANSWER(["Answer with citations"])
+        ANSWER --> ASSESS["Self-assessment record<br/>outputs/runs.jsonl"]
+    end
+
+    subgraph TOOLS["4 · Tools (study_agent/tools.py)"]
+        T1["search_course"]
+        T2["get_recording_excerpt"]
+        T3["list_course_contents"]
+        T4["save_study_file / list / read"]
+        T5["get_agent_profile"]
+    end
+    T1 --> RRF
+    T4 --> NOTES[("outputs/notes/*.md")]
+
+    subgraph EVAL["5 · Evaluation (evaluate.py)"]
+        SUITE["12 tasks: factual, recording-only,<br/>multi-hop, quote, actions, out-of-scope, post"] --> METRICS["accuracy (key facts) · tool choice · action done<br/>citations valid · refusal · relevance / groundedness /<br/>clarity (qwen2.5:7b judge) · reflection on vs off"]
+    end
+    AGENT -.-> EVAL
+
+    UI["Streamlit UI (app.py)<br/>live trace of plan, tools, drafts, reviews"] --- AGENT
+    CLI["CLI (python -m study_agent)"] --- AGENT

@@ -1,0 +1,22 @@
+[project]
+name = "ai-academy-study-agent"
+version = "0.1.0"
+description = "A local, self-reflective AI study agent over the AI Academy lecture slides and recordings"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "pymupdf>=1.24",
+    "faster-whisper>=1.1",
+    "chromadb>=0.5",
+    "ollama>=0.4",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "streamlit>=1.40",
+    "rapidocr-onnxruntime>=1.4.4",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

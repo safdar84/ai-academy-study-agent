@@ -1,0 +1,16 @@
+# Course material (AI Academy slides, recordings, transcripts) is not redistributed: see README
+data/
+storage/
+outputs/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+uv.lock
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
